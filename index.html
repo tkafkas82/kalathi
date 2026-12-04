@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Καλάθι — Σύγκριση τιμών σούπερ μάρκετ</title>
+<meta name="description" content="Σύγκριση τιμών και ιστορικό τιμών σε Σκλαβενίτη, My Market και Market In">
+<meta name="theme-color" content="#0f7b5f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#f5f6f3; --card:#fff; --ink:#1c2420; --muted:#66706b; --line:#e3e6e1; --soft:#eef2ee;
+  --brand:#0f7b5f; --brand-ink:#fff; --good:#0f7b5f; --bad:#c0392b; --offer:#d35400; --chip:#e9efe9;
+  --skl:#e2001a; --mym:#006bc2; --mi:#f39200; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111614; --card:#1a201d; --ink:#e7ece9; --muted:#9aa5a0; --line:#2b332f; --soft:#212a26;
+  --brand:#3fbf95; --brand-ink:#08130f; --good:#3fbf95; --bad:#ff7b6b; --offer:#ff9f55; --chip:#24302b;
+  --skl:#ff4d5e; --mym:#4aa3ff; --mi:#ffb347; --shadow:none;
+}}
+:root[data-theme="dark"]{
+  --bg:#111614; --card:#1a201d; --ink:#e7ece9; --muted:#9aa5a0; --line:#2b332f; --soft:#212a26;
+  --brand:#3fbf95; --brand-ink:#08130f; --good:#3fbf95; --bad:#ff7b6b; --offer:#ff9f55; --chip:#24302b;
+  --skl:#ff4d5e; --mym:#4aa3ff; --mi:#ffb347; --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;text-decoration:none;white-space:nowrap}
+.logo svg{width:28px;height:28px}
+.sbox{flex:1;display:flex;min-width:0}
+.sbox input{flex:1;min-width:0;border:1px solid var(--line);background:var(--soft);border-radius:10px 0 0 10px;padding:9px 12px;outline:none}
+.sbox input:focus{border-color:var(--brand)}
+.sbox button{border:0;background:var(--brand);color:var(--brand-ink);border-radius:0 10px 10px 0;padding:0 14px;cursor:pointer;font-weight:600}
+nav.tabs{max-width:1100px;margin:0 auto;padding:0 16px 8px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--muted);white-space:nowrap;font-weight:600;font-size:14px}
+nav.tabs a.on{background:var(--chip);color:var(--ink)}
+.badge{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--brand);color:var(--brand-ink);font-size:12px;text-align:center;margin-left:4px}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 60px}
+h1{font-size:22px;margin:4px 0 12px;line-height:1.25}
+h2{font-size:17px;margin:26px 0 10px}
+.muted{color:var(--muted)} .small{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.pad{padding:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.grid>*{min-width:0}
+.tile{display:flex;flex-direction:column;text-decoration:none;overflow:hidden;position:relative}
+.tile .img{aspect-ratio:1;background:#fff;display:flex;align-items:center;justify-content:center;padding:10px;border-bottom:1px solid var(--line)}
+.tile img{max-width:100%;max-height:100%;object-fit:contain}
+.tile .body{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.tile .name{font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.9em}
+.price{font-weight:800;font-size:18px}
+.old{text-decoration:line-through;color:var(--muted);font-weight:400;font-size:13px;margin-left:6px}
+.unit{font-size:12.5px;color:var(--muted)}
+.store{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.flag{position:absolute;top:8px;left:8px;background:var(--offer);color:#fff;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:6px;max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;cursor:pointer;font-size:13.5px;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 13px;cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.hero{padding:28px 18px;text-align:center;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 14%,var(--card)),var(--card));}
+.hero h1{font-size:26px;margin:0 0 6px}
+.hero form{display:flex;max-width:560px;margin:16px auto 0}
+.hero input{flex:1;min-width:0;padding:13px 15px;border:1px solid var(--line);border-radius:12px 0 0 12px;background:var(--card);outline:none;font-size:16px}
+.hero button{border:0;background:var(--brand);color:var(--brand-ink);padding:0 20px;border-radius:0 12px 12px 0;font-weight:700;cursor:pointer}
+.sugg{margin-top:12px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.cur td{background:color-mix(in srgb,var(--brand) 9%,transparent)}
+.tbl{overflow-x:auto}
+.tbl a{text-decoration:none} .tbl a:hover{text-decoration:underline}
+.best{color:var(--good);font-weight:800}
+.prod{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:20px}
+.prod .pimg{background:#fff;border-radius:14px;border:1px solid var(--line);aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:18px}
+.prod .pimg img{max-width:100%;max-height:100%;object-fit:contain}
+.bigprice{font-size:34px;font-weight:800;line-height:1.1}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0;font-size:14px}
+.kv span:nth-child(odd){color:var(--muted)}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:10px}
+.crumbs a{text-decoration:none} .crumbs a:hover{text-decoration:underline}
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-size:11px}
+.chart .grid line{stroke:var(--line)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin-top:8px}
+.legend label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:6px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-110%);display:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:6px 11px;cursor:pointer;font-size:13.5px}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.total{padding:12px 14px}
+.total .sum{font-size:24px;font-weight:800}
+.total.win{border-color:var(--good);box-shadow:0 0 0 2px color-mix(in srgb,var(--good) 35%,transparent)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px}
+.qty button{border:0;background:transparent;width:28px;height:28px;cursor:pointer;font-size:16px}
+.qty span{min-width:22px;text-align:center}
+.empty{padding:40px 16px;text-align:center;color:var(--muted)}
+.spin{display:inline-block;width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-4px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:50;display:none}
+.warn{background:color-mix(in srgb,var(--offer) 12%,var(--card));border:1px solid color-mix(in srgb,var(--offer) 40%,var(--line));padding:8px 12px;border-radius:10px;font-size:13.5px;margin:8px 0}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12.5px}
+@media (max-width:700px){
+  .prod{grid-template-columns:1fr}
+  .prod .pimg{max-width:240px;margin:0 auto;width:100%}
+  .bar .sbox{display:none}
+  .bar.withsearch .sbox{display:flex}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .hide-m{display:none}
+  th,td{padding:9px 8px}
+  .bigprice{font-size:30px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar" id="bar">
+    <a class="logo" href="#/">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--brand)"/><path d="M14 24h36l-4 22a4 4 0 0 1-4 3H22a4 4 0 0 1-4-3z" fill="#fff"/><path d="M24 24l6-11M40 24l-6-11" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M27 32v10M37 32v10" stroke="var(--brand)" stroke-width="3.5" stroke-linecap="round"/></svg>
+      Καλάθι
+    </a>
+    <form class="sbox" id="topSearch"><input id="topQ" type="search" placeholder="Αναζήτηση προϊόντος…" autocomplete="off"><button aria-label="Αναζήτηση">🔍</button></form>
+    <button class="btn" id="themeBtn" title="Θέμα" aria-label="Αλλαγή θέματος" style="padding:7px 10px">◐</button>
+  </div>
+  <nav class="tabs" id="tabs">
+    <a href="#/" data-r="home">Αρχική</a>
+    <a href="#/offers" data-r="offers">🏷 Προσφορές</a>
+    <a href="#/basket" data-r="basket">🧺 Καλάθι <span class="badge" id="bcount" hidden>0</span></a>
+    <a href="#/recent" data-r="recent">🕘 Πρόσφατα</a>
+  </nav>
+</header>
+<main id="app"></main>
+<footer id="foot"></footer>
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const STORES = {
+  sklavenitis: { name: "Σκλαβενίτης", c: "--skl" },
+  mymarket: { name: "My Market", c: "--mym" },
+  marketin: { name: "Market In", c: "--mi" },
+};
+const $ = (s, el = document) => el.querySelector(s);
+const app = $("#app");
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const eur = (n) => n == null || isNaN(n) ? "–" : n.toFixed(2).replace(".", ",") + " €";
+const color = (s) => `var(${STORES[s]?.c || "--muted"})`;
+const storeTag = (s) => `<span class="store"><span class="dot" style="background:${color(s)}"></span>${esc(STORES[s]?.name || s)}</span>`;
+const unitTxt = (p) => p.unitPrice ? `${eur(p.unitPrice)} / ${esc(p.unit || "μον.")}` : "";
+const fmtDate = (d) => { const [y, m, dd] = d.split("-"); return `${dd}/${m}/${y}`; };
+const ls = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(t._t); t._t = setTimeout(() => (t.style.display = "none"), 2200); }
+const loading = (msg = "Φόρτωση τιμών από τα καταστήματα…") => `<div class="empty"><span class="spin"></span>${esc(msg)}</div>`;
+
+// ---------- theme ----------
+(function () {
+  const t = ls.get("theme", null); if (t) document.documentElement.dataset.theme = t;
+  $("#themeBtn").onclick = () => {
+    const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = dark ? "light" : "dark"; ls.set("theme", document.documentElement.dataset.theme);
+  };
+})();
+
+// ---------- data ----------
+const memo = {};
+async function getJSON(url, opt) {
+  const r = await fetch(url, opt);
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+const staticJSON = (f) => memo[f] || (memo[f] = getJSON(f).catch((e) => { delete memo[f]; throw e; }));
+const getHistory = (store) => staticJSON(`data/history/${store}.json`).catch(() => ({}));
+
+// ---------- basket ----------
+const basket = {
+  all: () => ls.get("basket", []),
+  save(v) { ls.set("basket", v); this.badge(); },
+  key: (p) => p.store + ":" + p.id,
+  has(p) { return this.all().some((l) => this.key(l) === this.key(p)); },
+  add(p, qty = 1) {
+    const v = this.all(), k = this.key(p), l = v.find((x) => this.key(x) === k);
+    if (l) l.qty += qty; else v.push({ store: p.store, id: p.id, name: p.name, img: p.img, price: p.price, qty });
+    this.save(v); toast("Προστέθηκε στο καλάθι");
+  },
+  badge() { const n = this.all().reduce((a, l) => a + l.qty, 0); const b = $("#bcount"); b.textContent = n; b.hidden = !n; },
+};
+function remember(p) {
+  const v = ls.get("recent", []).filter((x) => !(x.store === p.store && x.id === p.id));
+  v.unshift({ store: p.store, id: p.id, name: p.name, img: p.img, price: p.price, unitPrice: p.unitPrice, unit: p.unit, t: Date.now() });
+  ls.set("recent", v.slice(0, 40));
+}
+
+// ---------- routing ----------
+const link = (p) => `#/p/${p.store}/${encodeURIComponent(p.id)}?n=${encodeURIComponent(p.name)}`;
+function parseHash() {
+  const h = location.hash.slice(1) || "/";
+  const [path, qs] = h.split("?");
+  return { parts: path.split("/").filter(Boolean).map(decodeURIComponent), q: new URLSearchParams(qs || "") };
+}
+let routeSeq = 0;
+async function route() {
+  const seq = ++routeSeq;
+  const { parts, q } = parseHash();
+  const r = parts[0] || "home";
+  document.querySelectorAll("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.r === r));
+  $("#bar").classList.toggle("withsearch", r !== "home");
+  window.scrollTo(0, 0);
+  const alive = () => seq === routeSeq;
+  app.onclick = null;
+  try {
+    if (r === "search") return await viewSearch(q.get("q") || "", alive);
+    if (r === "p") return await viewProduct(parts[1], parts[2], q.get("n") || "", alive);
+    if (r === "offers") return await viewOffers(alive);
+    if (r === "basket") return await viewBasket(alive);
+    if (r === "recent") return viewRecent();
+    return await viewHome(alive);
+  } catch (e) {
+    if (alive()) app.innerHTML = `<div class="empty">Κάτι πήγε στραβά: ${esc(e.message)}<br><br><button class="btn" onclick="route()">Ξανά</button></div>`;
+  }
+}
+addEventListener("hashchange", route);
+$("#topSearch").onsubmit = (e) => { e.preventDefault(); const v = $("#topQ").value.trim(); if (v) location.hash = "#/search?q=" + encodeURIComponent(v); };
+
+// ---------- components ----------
+function tile(p, extra = "") {
+  return `<a class="card tile" href="${link(p)}">
+    ${p.offer ? `<span class="flag" title="${esc(p.offer)}">${esc(p.offer)}</span>` : ""}
+    <div class="img">${p.img ? `<img loading="lazy" src="${esc(p.img)}" alt="">` : "🛒"}</div>
+    <div class="body">${storeTag(p.store)}<div class="name">${esc(p.name)}</div>
+      <div><span class="price">${eur(p.price)}</span>${p.oldPrice ? `<span class="old">${eur(p.oldPrice)}</span>` : ""}</div>
+      <div class="unit">${unitTxt(p)}</div>${extra}</div></a>`;
+}
+function storeChips(active, counts) {
+  return `<div class="chips" id="storeChips">${Object.entries(STORES).map(([k, s]) =>
+    `<button class="chip ${active.has(k) ? "on" : ""}" data-s="${k}"><span class="dot" style="background:${color(k)}"></span>${esc(s.name)}${counts ? ` <span class="muted small">${counts[k] || 0}</span>` : ""}</button>`).join("")}</div>`;
+}
+
+// ---------- home ----------
+async function viewHome(alive) {
+  const ex = ["κρι κρι στραγγιστό", "φέτα", "ελαιόλαδο", "γάλα φρέσκο", "καφές", "απορρυπαντικό"];
+  app.innerHTML = `<section class="card hero">
+      <h1>Βρες και σύγκρινε τιμές</h1>
+      <div class="muted">Ζωντανές τιμές από ${Object.values(STORES).map((s) => s.name).join(", ")}, με ιστορικό τιμών</div>
+      <form id="heroF"><input id="heroQ" type="search" placeholder="π.χ. γιαούρτι στραγγιστό 1kg" autocomplete="off"><button>Αναζήτηση</button></form>
+      <div class="sugg">${ex.map((x) => `<a class="chip" href="#/search?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join("")}</div>
+    </section>
+    <h2>🧺 Καλάθι βασικών ειδών</h2><div id="basics">${loading("Φόρτωση…")}</div>
+    <h2>🏷 Προσφορές σήμερα <a class="small muted" href="#/offers" style="font-weight:400;margin-left:6px">όλες →</a></h2><div id="hoff">${loading("Φόρτωση…")}</div>
+    <div id="hrec"></div>`;
+  $("#heroF").onsubmit = (e) => { e.preventDefault(); const v = $("#heroQ").value.trim(); if (v) location.hash = "#/search?q=" + encodeURIComponent(v); };
+  const rec = ls.get("recent", []).slice(0, 6);
+  if (rec.length) $("#hrec").innerHTML = `<h2>🕘 Είδες πρόσφατα</h2><div class="grid">${rec.map((p) => tile(p)).join("")}</div>`;
+
+  staticJSON("data/basics.json").then((b) => {
+    if (!alive()) return;
+    const rows = Object.entries(b.stores).sort((x, y) => (y[1].found - x[1].found) || (x[1].total - y[1].total));
+    const full = rows.filter(([, r]) => r.found === b.items.length);
+    const cheapest = (full.length ? full : rows).reduce((a, c) => (c[1].total < a[1].total ? c : a))[0];
+    $("#basics").innerHTML = `<div class="totals">${rows.map(([s, r]) => `
+      <div class="card total ${s === cheapest ? "win" : ""}">${storeTag(s)}
+        <div class="sum">${eur(r.total)}</div>
+        <div class="small muted">${r.found}/${b.items.length} είδη${s === cheapest ? " · 💰 φθηνότερο" : ""}</div></div>`).join("")}</div>
+      <details class="card pad" style="margin-top:10px"><summary class="small" style="cursor:pointer">Τι περιέχει (${b.items.length} είδη, φθηνότερη επιλογή ανά κατάστημα · ${fmtDate(b.date)})</summary>
+      <div class="tbl"><table><thead><tr><th>Είδος</th>${rows.map(([s]) => `<th class="num">${esc(STORES[s].name)}</th>`).join("")}</tr></thead><tbody>
+      ${b.items.map((it, i) => `<tr><td>${esc(it)}</td>${rows.map(([s, r]) => { const p = r.picks[i]; return `<td class="num" title="${esc(p ? p.name + " — " + eur(p.price) : "")}">${p ? `<a href="${link({ store: s, id: p.id, name: p.name })}">${eur(p.cost)}</a>` : "–"}</td>`; }).join("")}</tr>`).join("")}
+      </tbody></table></div><div class="small muted" style="margin-top:8px">Κόστος για την ποσότητα του είδους (π.χ. 1 λίτρο γάλα, 400γρ φέτα), με βάση την τιμή μονάδας του φθηνότερου προϊόντος της κατηγορίας.</div></details>`;
+  }).catch(() => { $("#basics").innerHTML = `<div class="muted small">Δεν υπάρχουν ακόμα δεδομένα — τρέξε <code>node scripts/snapshot.js</code>.</div>`; });
+
+  staticJSON("data/offers.json").then((o) => {
+    if (!alive()) return;
+    const real = o.items.filter((p) => p.oldPrice || !/^SUPER ΤΙΜΗ$/i.test(p.offer));
+    const pick = []; const per = {};
+    for (const p of real.sort((a, b) => (b.oldPrice ? (b.oldPrice - b.price) / b.oldPrice : 0) - (a.oldPrice ? (a.oldPrice - a.price) / a.oldPrice : 0))) {
+      if ((per[p.store] = (per[p.store] || 0) + 1) <= 4) pick.push(p);
+    }
+    $("#hoff").innerHTML = pick.length ? `<div class="grid">${pick.map((p) => tile(p)).join("")}</div>` : `<div class="muted small">Καμία προσφορά.</div>`;
+  }).catch(() => { $("#hoff").innerHTML = ""; });
+}
+
+// ---------- search ----------
+async function viewSearch(q, alive) {
+  $("#topQ").value = q;
+  document.title = q + " — Καλάθι";
+  app.innerHTML = `<h1>Αποτελέσματα για «${esc(q)}»</h1>${loading()}`;
+  const r = await getJSON("api/search?q=" + encodeURIComponent(q));
+  if (!alive()) return;
+  const st = { stores: new Set(Object.keys(STORES)), sort: ls.get("sort", "unit"), offers: false };
+  const counts = {}; r.items.forEach((p) => (counts[p.store] = (counts[p.store] || 0) + 1));
+  const errs = Object.keys(r.errors || {});
+  function draw() {
+    let items = r.items.filter((p) => st.stores.has(p.store) && (!st.offers || p.offer));
+    const key = st.sort === "unit" ? (p) => p.unitPrice || p.price : st.sort === "price" ? (p) => p.price : null;
+    if (key) items = items.slice().sort((a, b) => key(a) - key(b));
+    app.innerHTML = `<h1>Αποτελέσματα για «${esc(q)}» <span class="muted small" style="font-weight:400">${items.length} προϊόντα</span></h1>
+      ${errs.length ? `<div class="warn">Δεν απάντησε: ${errs.map((s) => esc(STORES[s]?.name || s)).join(", ")}</div>` : ""}
+      ${storeChips(st.stores, counts)}
+      <div class="row" style="margin-bottom:14px">
+        <div class="seg" id="sortSeg">${[["unit", "Τιμή μονάδας"], ["price", "Τιμή"], ["rel", "Σχετικότητα"]].map(([k, l]) => `<button data-k="${k}" class="${st.sort === k ? "on" : ""}">${l}</button>`).join("")}</div>
+        <label class="small"><input type="checkbox" id="offOnly" ${st.offers ? "checked" : ""}> μόνο προσφορές</label>
+      </div>
+      ${items.length ? `<div class="grid">${items.map((p) => tile(p)).join("")}</div>` : `<div class="empty">Δεν βρέθηκαν προϊόντα. Δοκίμασε λιγότερες λέξεις.</div>`}`;
+    $("#storeChips").onclick = (e) => { const b = e.target.closest("[data-s]"); if (!b) return; const s = b.dataset.s; st.stores.has(s) && st.stores.size > 1 ? st.stores.delete(s) : st.stores.add(s); draw(); };
+    $("#sortSeg").onclick = (e) => { const b = e.target.closest("[data-k]"); if (b) { st.sort = b.dataset.k; ls.set("sort", st.sort); draw(); } };
+    $("#offOnly").onchange = (e) => { st.offers = e.target.checked; draw(); };
+  }
+  draw();
+}
+
+// ---------- product ----------
+async function viewProduct(store, id, name, alive) {
+  app.innerHTML = `<div class="crumbs"><a href="#/">Αρχική</a></div><h1>${esc(name)}</h1>${loading("Σύγκριση τιμών στα καταστήματα…")}`;
+  const [r, hOwn] = await Promise.all([
+    getJSON(`api/product?store=${encodeURIComponent(store)}&id=${encodeURIComponent(id)}&name=${encodeURIComponent(name)}`),
+    getHistory(store),
+  ]);
+  if (!alive()) return;
+  let p = r.product;
+  const hp = hOwn[id];
+  if (!p && hp) { // not found live (out of stock / renamed) → show last known
+    const last = hp.h[hp.h.length - 1];
+    p = { store, id, name: hp.n, url: hp.u, img: hp.i, unit: hp.un, category: hp.c, price: last[1], unitPrice: last[2], stale: hp.seen };
+  }
+  if (!p) { app.innerHTML = `<div class="empty">Το προϊόν δεν βρέθηκε στο ${esc(STORES[store]?.name || store)}.<br><br><a class="btn" href="#/search?q=${encodeURIComponent(name)}">Αναζήτηση «${esc(name)}»</a></div>`; return; }
+  document.title = p.name + " — Καλάθι";
+  remember(p);
+  const all = [p, ...r.same];
+  const minP = Math.min(...all.map((x) => x.price));
+  const today = new Date().toLocaleDateString("el-GR");
+
+  const rowsOf = (list, cur) => list.map((x) => `<tr class="${cur && x === p ? "cur" : ""}">
+      <td>${storeTag(x.store)}${cur && x === p ? " 💚" : ""}</td>
+      <td><a href="${link(x)}">${esc(x.name)}</a>${x.offer ? ` <span class="small" style="color:var(--offer);font-weight:700">· ${esc(x.offer)}</span>` : ""}</td>
+      <td class="num ${cur && x.price === minP && all.length > 1 ? "best" : ""}">${eur(x.price)}${x.oldPrice ? `<div class="old" style="margin:0">${eur(x.oldPrice)}</div>` : ""}</td>
+      <td class="num hide-m">${unitTxt(x) || "–"}</td></tr>`).join("");
+
+  const cat = p.category ? p.category.split(" / ") : [];
+  app.innerHTML = `
+    <div class="crumbs"><a href="#/">Αρχική</a>${cat.map((c) => ` › <a href="#/search?q=${encodeURIComponent(c)}">${esc(c)}</a>`).join("")}</div>
+    <div class="prod">
+      <div class="pimg">${p.img ? `<img src="${esc(p.img)}" alt="">` : "🛒"}</div>
+      <div>
+        ${storeTag(p.store)}
+        <h1 style="margin-top:6px">${esc(p.name)}</h1>
+        ${p.offer ? `<div style="color:var(--offer);font-weight:700;margin-bottom:6px">🏷 ${esc(p.offer)}</div>` : ""}
+        <div class="bigprice">${eur(p.price)} <span class="muted" style="font-size:15px;font-weight:500">/ τεμ</span>${p.oldPrice ? `<span class="old" style="font-size:16px">${eur(p.oldPrice)}</span>` : ""}</div>
+        <div class="kv">
+          <span>Τιμή μονάδας</span><span>${unitTxt(p) || "–"}</span>
+          <span>Ενημέρωση</span><span>${p.stale ? `τελευταία φορά ${fmtDate(p.stale)} <span style="color:var(--bad)">(δεν βρέθηκε σήμερα)</span>` : `${today} · ζωντανά`}</span>
+          ${all.length > 1 ? `<span>Φθηνότερο</span><span class="best">${storeTag(all.find((x) => x.price === minP).store)} ${eur(minP)}</span>` : ""}
+        </div>
+        <div class="row">
+          <div class="qty"><button id="qm" aria-label="λιγότερα">−</button><span id="qv">1</span><button id="qp" aria-label="περισσότερα">+</button></div>
+          <button class="btn pri" id="addB">🧺 Στο καλάθι</button>
+          ${p.url ? `<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">🔗 Στο κατάστημα</a>` : ""}
+        </div>
+      </div>
+    </div>
+    <h2>📊 Σύγκριση τιμών</h2>
+    <div class="card tbl">${r.same.length ? "" : `<div class="pad small muted">Δεν βρέθηκε το ίδιο προϊόν σε άλλο κατάστημα — δες τα σχετικά παρακάτω.</div>`}
+      <table><thead><tr><th>Κατάστημα</th><th>Προϊόν</th><th class="num">Τιμή</th><th class="num hide-m">Τιμή μονάδας</th></tr></thead>
+      <tbody>${rowsOf(all.slice().sort((a, b) => a.price - b.price), true)}</tbody></table></div>
+    ${Object.keys(r.errors || {}).length ? `<div class="warn">Δεν απάντησε: ${Object.keys(r.errors).map((s) => esc(STORES[s]?.name || s)).join(", ")}</div>` : ""}
+    <h2>📈 Ιστορικό τιμής</h2>
+    <div class="card pad" id="hist">${loading("Φόρτωση ιστορικού…")}</div>
+    ${r.related.length ? `<h2>🧺 Σχετικά προϊόντα</h2><div class="card tbl"><table><thead><tr><th>Κατάστημα</th><th>Προϊόν</th><th class="num">Τιμή</th><th class="num hide-m">Τιμή μονάδας</th></tr></thead><tbody>${rowsOf(r.related)}</tbody></table></div>` : ""}`;
+
+  let qty = 1;
+  $("#qm").onclick = () => { qty = Math.max(1, qty - 1); $("#qv").textContent = qty; };
+  $("#qp").onclick = () => { qty++; $("#qv").textContent = qty; };
+  $("#addB").onclick = () => basket.add(p, qty);
+
+  // history: this product + same products in other stores
+  const hs = await Promise.all(all.map((x) => (x.store === store ? Promise.resolve(hOwn) : getHistory(x.store)).then((h) => ({ x, h: h[x.id] }))));
+  if (!alive()) return;
+  renderHistory($("#hist"), hs.filter((s) => s.h && s.h.h.length), p);
+}
+
+function renderHistory(el, series, p) {
+  if (!series.length) {
+    el.innerHTML = `<div class="small muted">Δεν υπάρχει ακόμα ιστορικό για αυτό το προϊόν. Το ιστορικό χτίζεται από την καθημερινή καταγραφή των βασικών κατηγοριών (~5.000 προϊόντα) και εμφανίζεται για όσα προϊόντα καταγράφονται.</div>`;
+    return;
+  }
+  const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Athens" });
+  const ranges = [["3m", "3 μήνες", 92], ["6m", "6 μήνες", 183], ["1y", "1 έτος", 366], ["all", "Πλήρες", 1e5]];
+  let range = "3m";
+  const on = new Set(series.map((s) => s.x.store));
+  function draw() {
+    const days = ranges.find((r) => r[0] === range)[2];
+    const from = new Date(Date.now() - days * 864e5).toLocaleDateString("sv-SE");
+    // step series, extended to "seen" date (or today)
+    const lines = series.filter((s) => on.has(s.x.store)).map((s) => {
+      const pts = s.h.h.map((r) => ({ d: r[0], v: r[1], o: r[3] }));
+      const end = s.h.seen && s.h.seen < today ? s.h.seen : today;
+      return { s, pts, end };
+    });
+    const allD = lines.flatMap((l) => [l.pts[0].d, l.end]);
+    let minD = allD.length ? allD.reduce((a, b) => (a < b ? a : b)) : today;
+    if (minD < from) minD = from;
+    const t0 = Date.parse(minD), t1 = Math.max(Date.parse(today), t0 + 6 * 864e5);
+    const vals = lines.flatMap((l) => l.pts.map((p) => p.v));
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    if (!isFinite(lo)) { lo = 0; hi = 1; }
+    const pad = Math.max((hi - lo) * 0.15, hi * 0.05, 0.05); lo = Math.max(0, lo - pad); hi += pad;
+    const W = 760, H = 260, L = 46, R = 12, T = 12, B = 26;
+    const X = (d) => L + ((Date.parse(d) - t0) / (t1 - t0)) * (W - L - R);
+    const Y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+    const ticks = 4, yt = [...Array(ticks + 1)].map((_, i) => lo + ((hi - lo) * i) / ticks);
+    const xt = [...Array(5)].map((_, i) => new Date(t0 + ((t1 - t0) * i) / 4).toLocaleDateString("sv-SE"));
+    const paths = lines.map((l) => {
+      let d = "", prev = null;
+      const pts = l.pts.filter((p, i) => p.d >= minD || (l.pts[i + 1] && l.pts[i + 1].d > minD) || i === l.pts.length - 1);
+      for (const pt of pts) {
+        const dd = pt.d < minD ? minD : pt.d;
+        if (prev == null) d += `M${X(dd)},${Y(pt.v)}`; else d += `H${X(dd)}V${Y(pt.v)}`;
+        prev = pt;
+      }
+      d += `H${X(l.end)}`;
+      const c = color(l.s.x.store);
+      const dots = pts.map((pt) => `<circle cx="${X(pt.d < minD ? minD : pt.d)}" cy="${Y(pt.v)}" r="3" fill="${c}"/>`).join("");
+      return `<path d="${d}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>${dots}`;
+    }).join("");
+    el.innerHTML = `
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <div class="seg" id="rseg">${ranges.map((r) => `<button data-r="${r[0]}" class="${r[0] === range ? "on" : ""}">${r[1]}</button>`).join("")}</div>
+      </div>
+      <div style="position:relative" id="chartWrap">
+        <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Ιστορικό τιμής">
+          <g class="grid">${yt.map((v) => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v.toFixed(2).replace(".", ",")}</text>`).join("")}</g>
+          ${xt.map((d) => `<text x="${X(d)}" y="${H - 6}" text-anchor="middle">${fmtDate(d).slice(0, 5)}</text>`).join("")}
+          ${paths}
+          <line id="hov" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="3 3" style="display:none"/>
+          <rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" id="hit"/>
+        </svg>
+      </div>
+      <div class="legend">${series.map((s) => `<label><input type="checkbox" data-s="${s.x.store}" ${on.has(s.x.store) ? "checked" : ""}><span class="dot" style="background:${color(s.x.store)}"></span>${esc(STORES[s.x.store].name)} <span class="muted">${eur(s.h.h[s.h.h.length - 1][1])}</span></label>`).join("")}</div>
+      <details style="margin-top:12px"><summary class="small" style="cursor:pointer">Τελευταίες εγγραφές (${esc(STORES[p.store].name)})</summary>
+        <div class="tbl"><table><thead><tr><th>Από</th><th class="num">Τιμή</th><th class="num">Τιμή μονάδας</th></tr></thead><tbody>
+        ${(series.find((s) => s.x === p)?.h.h || []).slice(-10).reverse().map((r) => `<tr><td>${fmtDate(r[0])}${r[3] ? ' <span style="color:var(--offer)">🏷</span>' : ""}</td><td class="num">${eur(r[1])}</td><td class="num">${eur(r[2])}</td></tr>`).join("") || `<tr><td colspan="3" class="muted">–</td></tr>`}
+        </tbody></table></div><div class="small muted">Καταγράφεται μόνο όταν αλλάζει η τιμή.</div></details>`;
+    $("#rseg").onclick = (e) => { const b = e.target.closest("[data-r]"); if (b) { range = b.dataset.r; draw(); } };
+    el.querySelectorAll(".legend input").forEach((i) => (i.onchange = () => { i.checked ? on.add(i.dataset.s) : on.size > 1 ? on.delete(i.dataset.s) : (i.checked = true); draw(); }));
+    const svg = el.querySelector("svg"), tip = $("#tip"), hov = el.querySelector("#hov");
+    const valAt = (l, d) => { let v = null; for (const pt of l.pts) if (pt.d <= d) v = pt.v; return d <= l.end ? v : null; };
+    el.querySelector("#hit").onpointermove = (e) => {
+      const b = svg.getBoundingClientRect(), x = ((e.clientX - b.left) / b.width) * W;
+      const d = new Date(t0 + ((x - L) / (W - L - R)) * (t1 - t0)).toLocaleDateString("sv-SE");
+      hov.setAttribute("x1", x); hov.setAttribute("x2", x); hov.style.display = "";
+      const rows = lines.map((l) => [l.s.x.store, valAt(l, d)]).filter((r) => r[1] != null);
+      tip.innerHTML = `<b>${fmtDate(d)}</b><br>` + rows.map(([s, v]) => `${esc(STORES[s].name)}: ${eur(v)}`).join("<br>");
+      tip.style.display = rows.length ? "block" : "none";
+      tip.style.left = e.pageX + "px"; tip.style.top = e.pageY - 8 + "px";
+    };
+    el.querySelector("#hit").onpointerleave = () => { tip.style.display = "none"; hov.style.display = "none"; };
+  }
+  draw();
+}
+
+// ---------- offers ----------
+async function viewOffers(alive) {
+  document.title = "Προσφορές — Καλάθι";
+  app.innerHTML = `<h1>🏷 Προσφορές</h1>${loading("Φόρτωση…")}`;
+  const o = await staticJSON("data/offers.json");
+  if (!alive()) return;
+  const labels = {}; o.items.forEach((p) => (labels[p.offer] = (labels[p.offer] || 0) + 1));
+  const st = { stores: new Set(Object.keys(STORES)), label: "", text: "", n: 60 };
+  const counts = {}; o.items.forEach((p) => (counts[p.store] = (counts[p.store] || 0) + 1));
+  const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  function draw() {
+    const t = norm(st.text);
+    const items = o.items.filter((p) => st.stores.has(p.store) && (!st.label || p.offer === st.label) && (!t || norm(p.name).includes(t)));
+    app.innerHTML = `<h1>🏷 Προσφορές <span class="muted small" style="font-weight:400">${fmtDate(o.date)} · ${items.length}</span></h1>
+      ${storeChips(st.stores, counts)}
+      <div class="row" style="margin-bottom:12px">
+        <select id="lab" class="btn" style="font-weight:400"><option value="">Όλες οι προσφορές</option>${Object.entries(labels).sort((a, b) => b[1] - a[1]).map(([l, n]) => `<option value="${esc(l)}" ${st.label === l ? "selected" : ""}>${esc(l)} (${n})</option>`).join("")}</select>
+        <input id="ft" class="btn" style="font-weight:400;flex:1;min-width:160px" placeholder="Φιλτράρισμα…" value="${esc(st.text)}">
+      </div>
+      ${items.length ? `<div class="grid">${items.slice(0, st.n).map((p) => tile(p)).join("")}</div>` : `<div class="empty">Καμία προσφορά με αυτά τα φίλτρα.</div>`}
+      ${items.length > st.n ? `<div style="text-align:center;margin-top:16px"><button class="btn" id="more">Περισσότερα (${items.length - st.n})</button></div>` : ""}
+      <p class="small muted">Από την καθημερινή καταγραφή των βασικών κατηγοριών — δεν περιλαμβάνει κάθε προσφορά των καταστημάτων.</p>`;
+    $("#storeChips").onclick = (e) => { const b = e.target.closest("[data-s]"); if (!b) return; const s = b.dataset.s; st.stores.has(s) && st.stores.size > 1 ? st.stores.delete(s) : st.stores.add(s); st.n = 60; draw(); };
+    $("#lab").onchange = (e) => { st.label = e.target.value; st.n = 60; draw(); };
+    const ft = $("#ft"); ft.oninput = () => { st.text = ft.value; clearTimeout(ft._t); ft._t = setTimeout(() => { st.n = 60; draw(); const f = $("#ft"); f.focus(); f.setSelectionRange(f.value.length, f.value.length); }, 250); };
+    if ($("#more")) $("#more").onclick = () => { st.n += 60; draw(); };
+  }
+  draw();
+}
+
+// ---------- basket ----------
+async function viewBasket(alive) {
+  document.title = "Καλάθι";
+  const lines = basket.all();
+  if (!lines.length) {
+    app.innerHTML = `<h1>🧺 Το καλάθι μου</h1><div class="card empty">Το καλάθι είναι άδειο.<br>Άνοιξε ένα προϊόν και πάτα «Στο καλάθι» — εδώ θα δεις σε ποιο κατάστημα βγαίνει φθηνότερο συνολικά.<br><br><a class="btn pri" href="#/">Αναζήτηση προϊόντων</a></div>`;
+    return;
+  }
+  app.innerHTML = `<h1>🧺 Το καλάθι μου</h1>${loading(`Σύγκριση ${lines.length} προϊόντων σε ${Object.keys(STORES).length} καταστήματα…`)}`;
+  const r = await getJSON("api/basket", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lines }) });
+  if (!alive()) return;
+  const ss = Object.keys(STORES);
+  const n = r.rows.length;
+  const complete = ss.filter((s) => r.totals[s].found === n);
+  const pool = complete.length ? complete : ss;
+  const win = pool.reduce((a, s) => (r.totals[s].sum < r.totals[a].sum ? s : a), pool[0]);
+  // "mix" = cheapest per line wherever it is
+  let mix = 0; for (const row of r.rows) { const ps = ss.map((s) => row.per[s]?.price).filter((x) => x != null); if (ps.length) mix += Math.min(...ps) * row.qty; }
+  app.innerHTML = `<h1>🧺 Το καλάθι μου <span class="muted small" style="font-weight:400">${n} προϊόντα</span></h1>
+    <div class="totals">${ss.map((s) => { const t = r.totals[s]; return `<div class="card total ${s === win ? "win" : ""}">${storeTag(s)}
+      <div class="sum">${eur(t.sum)}</div><div class="small muted">${t.missing ? `λείπουν ${t.missing}` : "όλα διαθέσιμα"}${s === win ? " · 💰 φθηνότερο" : ""}</div></div>`; }).join("")}
+      <div class="card total"><span class="store">🔀 Φθηνότερο ανά είδος</span><div class="sum">${eur(mix)}</div><div class="small muted">αν ψωνίσεις από πολλά</div></div>
+    </div>
+    <div class="card tbl" style="margin-top:14px"><table><thead><tr><th>Προϊόν</th><th>Ποσ.</th>${ss.map((s) => `<th class="num">${esc(STORES[s].name)}</th>`).join("")}<th></th></tr></thead><tbody>
+    ${r.rows.map((row, i) => { const ps = ss.map((s) => row.per[s]?.price).filter((x) => x != null); const m = Math.min(...ps); return `<tr>
+      <td><a href="${link(row.line)}">${esc(row.line.name)}</a><div class="small muted">από ${esc(STORES[row.line.store].name)}</div></td>
+      <td><div class="qty"><button data-q="${i}" data-d="-1">−</button><span>${row.qty}</span><button data-q="${i}" data-d="1">+</button></div></td>
+      ${ss.map((s) => { const x = row.per[s]; return `<td class="num ${x && x.price === m && ps.length > 1 ? "best" : ""}" title="${esc(x ? x.name : "δεν βρέθηκε")}">${x ? `<a href="${link(x)}">${eur(x.price * row.qty)}</a>` : '<span class="muted">–</span>'}</td>`; }).join("")}
+      <td><button class="btn" data-rm="${i}" title="Αφαίρεση" style="padding:4px 9px">✕</button></td></tr>`; }).join("")}
+    </tbody></table></div>
+    <div class="row" style="margin-top:12px;justify-content:space-between"><span class="small muted">«–» = δεν βρέθηκε το ίδιο προϊόν (ίδια μάρκα & συσκευασία) σε αυτό το κατάστημα.</span><button class="btn" id="clr">Άδειασμα καλαθιού</button></div>`;
+  app.onclick = (e) => {
+    const q = e.target.closest("[data-q]"), rm = e.target.closest("[data-rm]");
+    if (!q && !rm) return;
+    const v = basket.all();
+    if (q) { const l = v[+q.dataset.q]; l.qty = Math.max(1, l.qty + +q.dataset.d); }
+    if (rm) v.splice(+rm.dataset.rm, 1);
+    basket.save(v); route();
+  };
+  $("#clr").onclick = () => { if (confirm("Άδειασμα καλαθιού;")) { basket.save([]); route(); } };
+}
+
+function viewRecent() {
+  document.title = "Πρόσφατα — Καλάθι";
+  const rec = ls.get("recent", []);
+  app.innerHTML = `<h1>🕘 Πρόσφατα</h1>${rec.length ? `<div class="grid">${rec.map((p) => tile(p)).join("")}</div>
+    <div style="margin-top:14px"><button class="btn" id="clrR">Καθαρισμός</button></div>` : `<div class="card empty">Δεν έχεις δει ακόμα προϊόντα.</div>`}`;
+  if ($("#clrR")) $("#clrR").onclick = () => { ls.set("recent", []); route(); };
+}
+
+// ---------- boot ----------
+basket.badge();
+staticJSON("data/meta.json").then((m) => {
+  $("#foot").innerHTML = `Τιμές ζωντανά από τις σελίδες των καταστημάτων · ιστορικό & προσφορές: καταγραφή ${fmtDate(m.updated)} (${Object.values(m.stores).reduce((a, s) => a + s.total, 0).toLocaleString("el-GR")} προϊόντα). Οι τιμές μπορεί να διαφέρουν από το κατάστημα.`;
+}).catch(() => {});
+route();
+if ("serviceWorker" in navigator && location.hostname !== "localhost") navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>

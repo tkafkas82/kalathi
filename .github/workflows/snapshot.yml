@@ -1,0 +1,23 @@
+name: Daily price snapshot
+on:
+  schedule:
+    - cron: "15 5 * * *"   # 07:15/08:15 Athens
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/snapshot.js
+      - name: Commit data
+        run: |
+          git config user.name "kalathi-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "data: snapshot $(date -u +%F)"
+          git push

@@ -1,0 +1,7 @@
+{
+  "name": "kalathi",
+  "private": true,
+  "description": "Greek supermarket price comparison PWA",
+  "scripts": { "start": "node dev-server.js", "snapshot": "node scripts/snapshot.js" },
+  "engines": { "node": ">=18" }
+}
