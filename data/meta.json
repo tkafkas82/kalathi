@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-31",
- "at": "2026-12-31T13:01:24.228Z",
+ "updated": "2027-01-01",
+ "at": "2027-01-01T13:36:22.024Z",
  "stores": {
   "sklavenitis": {
    "products": 0,
@@ -8,13 +8,13 @@
    "errors": 79
   },
   "mymarket": {
-   "products": 2395,
-   "total": 2607,
+   "products": 2382,
+   "total": 2611,
    "errors": 0
   },
   "marketin": {
-   "products": 1611,
-   "total": 1892,
+   "products": 1613,
+   "total": 1893,
    "errors": 0
   }
  }
